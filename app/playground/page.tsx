@@ -1,13 +1,13 @@
-import Link from "next/link";
 import Experiments from "./experiments";
+import { Kicker } from "../ui";
 export const metadata = { title: "Playground" };
 export default function Playground() {
   return (
-    <>
-      <Link className="back" href="/">← 首页</Link>
-      <h1 className="page-title">Playground</h1>
-      <p>几个和工作无关的小玩意。</p>
+    <article className="about">
+      <Kicker>附录 · Playground</Kicker>
+      <h1>几个小玩意</h1>
+      <p>和工作无关，写着玩的。</p>
       <Experiments />
-    </>
+    </article>
   );
 }

@@ -1,6 +1,7 @@
 import { profile as p } from "../profile";
-import { Tabs } from "../navigation";
+import { Kicker, SectionHead } from "../ui";
 export const metadata = { title: "About" };
+
 export default function About() {
   const links = [
     { label: "GitHub", href: p.github },
@@ -9,9 +10,9 @@ export default function About() {
     { label: "Résumé", href: p.resume },
   ].filter((l) => l.href);
   return (
-    <>
-      <h1 className="sr-only">About</h1>
-      <Tabs />
+    <article className="about">
+      <Kicker>关于 · About</Kicker>
+      <h1>你好，我是 {p.name}。</h1>
       {p.about.map((line) => (
         <p key={line}>{line}</p>
       ))}
@@ -20,14 +21,14 @@ export default function About() {
           <p key={line}>{line}</p>
         ))}
       </div>
-      <h3>联系 · Contact</h3>
-      <p className="contact">
+      <SectionHead title="联系" aside="Contact" />
+      <ul className="contact">
         {links.map((l) => (
-          <a key={l.label} href={l.href}>
-            {l.label} ↗
-          </a>
+          <li key={l.label}>
+            <a href={l.href}>{l.label} ↗</a>
+          </li>
         ))}
-      </p>
-    </>
+      </ul>
+    </article>
   );
 }

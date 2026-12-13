@@ -13,15 +13,27 @@ export async function generateMetadata(props: Props) {
   return { title: (await findPost(props)).title };
 }
 export default async function Post(props: Props) {
-  const { title, category, year, minutes, Content } = await findPost(props);
+  const post = await findPost(props);
+  const { title, category, year, minutes, Content } = post;
+  const i = posts.indexOf(post);
+  const next = posts[i + 1];
   return (
     <article className="single">
+      <div className="kicker">
+        No. {String(i + 1).padStart(2, "0")} · {category} · {year} · {minutes} min
+      </div>
       <h1>{title}</h1>
-      <small>
-        {year} · {category} · {minutes} min
-      </small>
-      <Content />
-      <Link href="/posts/">← 返回文章列表</Link>
+      <div className="prose">
+        <Content />
+      </div>
+      <nav className="post-nav" aria-label="文章导航">
+        <Link href="/posts/">← 全部文章</Link>
+        {next && (
+          <Link href={"/posts/" + next.slug + "/"}>
+            下一篇：{next.title} →
+          </Link>
+        )}
+      </nav>
     </article>
   );
 }
