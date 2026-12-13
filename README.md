@@ -16,9 +16,9 @@ npm run dev
 ## 内容维护
 
 - 新文章放到 `notes/文章标识.mdx`，在 `notes/index.ts` 导入组件并添加记录。slug 需唯一，建议使用小写英文及连字符。列表按年份倒序，同一年内按记录顺序展示。每篇文章会生成独立的 `/posts/文章标识/` 页面。
-- 在 `app/profile.ts` 修改个人简介、公开链接和项目。邮箱留空时隐藏邮件入口。
+- 在 `app/profile.ts` 修改个人简介（中英文）、联系方式和项目。email、linkedin、resume 留空时不显示。
 - 在 `app/navigation.tsx` 编辑签名图形和导航，样式在 `app/global.css`。
-- 互动实验位于 `app/playground/experiments.tsx`。
+- 互动实验位于 `app/playground/experiments.tsx`，入口在页脚。
 
 ## 构建和部署
 

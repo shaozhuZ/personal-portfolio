@@ -8,7 +8,7 @@ export const metadata = {
     default: "Blog · " + profile.name,
     template: "%s · " + profile.name,
   },
-  description: profile.intro,
+  description: profile.intro + " " + profile.introEn,
 };
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
@@ -28,6 +28,14 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           <footer>
             <Link href="/about/">{profile.name}</Link> ·{" "}
             <a href={profile.github}>GitHub ↗</a>
+            {profile.email && (
+              <>
+                {" "}·{" "}<a href={"mailto:" + profile.email}>Email ↗</a>
+              </>
+            )}
+            <Link className="footer-aside" href="/playground/">
+              Playground
+            </Link>
           </footer>
         </main>
       </body>
