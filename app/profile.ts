@@ -1,27 +1,21 @@
 export const profile = {
   name: "shaozhuZ",
-  role: "AI & Software Development",
+  role: "AI Application Engineering",
   email: "",
   github: "https://github.com/shaozhuZ",
-  intro: "论文问答、信息检索\n与数据结构。",
+  intro: "做 LLM 应用，也做它们的评测。",
   about: [
-    "我在做一个论文问答工具，想解决读论文时常遇到的一个问题：模型给出了答案，但原文真的这么说吗？",
-    "我把检索到的段落和回答放在一起，让读者可以逐句核对。这里也收录了我的 Java 数据结构练习和几个可以直接试玩的网页实验。",
+    "我主要做 LLM 应用：检索、agent，以及怎么判断它们到底好不好用。",
+    "之前做过一段时间数据分析，有个习惯一直留着：改之前先定好怎么测，改完看逐题的对比，不只看平均分。",
+    "这里的文章大多是论文问答项目的实验记录。文中的数字都能在项目 README 里找到出处，包括没做好的部分。",
   ],
   projects: [
     {
       name: "Paper Research Agent",
-      kind: "Paper Research Agent",
+      kind: "RAG · Agent",
       repo: "paper-research-agent",
-      desc: "检索论文原文，生成附带段落引用的回答。",
-      tag: "Python · Milvus",
-    },
-    {
-      name: "CS 61B",
-      kind: "Data Structures",
-      repo: "cs61b",
-      desc: "Java 课程练习，包含双端队列和 Gitlet 版本控制项目。",
-      tag: "Java",
+      desc: "只依据原文作答的论文问答 agent。104 道固定题上，正确且忠实从 16% 提到 78.8%，每题约 3 秒。",
+      tag: "LangGraph · MCP · Milvus · FastAPI",
     },
   ],
 };
